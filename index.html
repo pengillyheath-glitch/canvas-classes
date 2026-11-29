@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="An interactive study space for BUSN 230 Business Statistics." />
   <title>Study Studio · Business Statistics</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261129-2" />
 </head>
 <body>
   <div class="app-shell">
@@ -81,7 +81,7 @@
       
       <section class="section-block" id="foundations">
         <div class="section-heading"><div><p class="eyebrow">CHAPTERS 01–06 · FOUNDATIONS</p><h2>Review the statistical building blocks</h2></div><span class="muted">PREVIOUS MATERIAL</span></div>
-        <div class="foundation-panel">
+        <div class="foundation-panel lesson-main">
           <p>These chapters provide the tools used throughout hypothesis testing: describing data, understanding probability and distributions, working with samples, and interpreting estimates. The current course materials available for this study space focus most heavily on Chapters 7–8, so this is a roadmap destination rather than a replacement for your earlier chapter notes.</p>
           <div class="foundation-grid">
             <div><b>Describe data</b><span>Organize, summarize, and interpret data using tables, graphs, and numerical measures.</span></div>
@@ -141,6 +141,13 @@
           <div class="worked-example"><b>Furniture delivery delays · right-tailed t</b><p>Given μ₀ = 42 days, x̄ = 51, s = 8, n = 12, α = .05, df = 11:</p><code>t = (51 − 42)/(8/√12) ≈ 3.897</code><p>The critical value is 1.796. Since 3.897 is greater than 1.796, reject H₀. There is evidence customers wait more than 42 days on average.</p></div>
         </div>
       </section>
+      <section class="section-block formula-section" id="chapter-seven-formulas">
+        <div class="section-heading"><div><p class="eyebrow">CHAPTER 07 · FORMULA DESK</p><h2>Chapter 7 formulas</h2></div><span class="muted">One population · one-sample tests</span></div>
+        <div class="formula-group">        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · ONE-SAMPLE Z-TEST</span><h3>Standardized distance from the claim</h3><p>How many standard errors separate the sample mean from the hypothesized population mean.</p><span class="formula-use"><b>Use when:</b> Testing one population mean and population σ is known.</span></div><div class="formula-display"><code>z = (x̄ − μ₀)<br/><span>────────────</span><br/>(σ / √n)</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · ONE-SAMPLE T-TEST</span><h3>Mean test when σ is unknown</h3><p>Uses the sample standard deviation to estimate the standard error.</p><span class="formula-use"><b>Use when:</b> One population mean, population σ unknown, and sample s is used. Degrees of freedom: n − 1.</span></div><div class="formula-display"><code>t = (x̄ − μ₀)<br/><span>────────────</span><br/>(s / √n)<br/><br/>df = n − 1</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · STANDARD ERROR</span><h3>Standard error of the mean</h3><p>Describes the standard deviation of the sampling distribution of x̄.</p><span class="formula-use"><b>Why it matters:</b> It measures sample-to-sample variability in the sample mean.</span></div><div class="formula-display"><code>SE = σ / √n<br/><br/>or<br/><br/>SE = s / √n</code></div></div>
+</div>
+      </section>
       <section class="section-block lab-section" id="practice">
         <div class="section-heading"><div><p class="eyebrow">INTERACTIVE LAB · CHAPTER 07</p><h2>Experiment with a Z-test</h2></div><span class="lab-tag">TRY IT YOURSELF</span></div>
         <div class="lab-card">
@@ -175,23 +182,12 @@
         </div>
       </section>
 
-      <section class="section-block" id="formula-library">
-        <div class="section-heading"><div><p class="eyebrow">YOUR REFERENCE DESK</p><h2>Formula library</h2></div><span class="muted">Theory · Use case · Meaning</span></div>
-        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · ONE-SAMPLE Z-TEST</span><h3>Standardized distance from the claim</h3><p>How many standard errors separate the sample mean from the hypothesized population mean.</p><span class="formula-use"><b>Use when:</b> Testing one population mean and population σ is known.</span></div><div class="formula-display"><code>z = (x̄ − μ₀)<br/><span>────────────</span><br/>(σ / √n)</code></div></div>
-        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · ONE-SAMPLE T-TEST</span><h3>Mean test when σ is unknown</h3><p>Uses the sample standard deviation to estimate the standard error.</p><span class="formula-use"><b>Use when:</b> One population mean, population σ unknown, and sample s is used. Degrees of freedom: n − 1.</span></div><div class="formula-display"><code>t = (x̄ − μ₀)<br/><span>────────────</span><br/>(s / √n)<br/><br/>df = n − 1</code></div></div>
-        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · STANDARD ERROR</span><h3>Standard error of the mean</h3><p>Describes the standard deviation of the sampling distribution of x̄.</p><span class="formula-use"><b>Why it matters:</b> It measures sample-to-sample variability in the sample mean.</span></div><div class="formula-display"><code>SE = σ / √n<br/><br/>or<br/><br/>SE = s / √n</code></div></div>
-        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · POOLED INDEPENDENT T</span><h3>Combine two sample variances</h3><p>A weighted estimate of the common population variance for two independent groups.</p><span class="formula-use"><b>Use when:</b> Independent samples, σ values unknown, and equal population variances are appropriate.</span></div><div class="formula-display"><code>sₚ² = [(n₁−1)s₁²<br/>+(n₂−1)s₂²]<br/>──────────────<br/>n₁+n₂−2</code></div></div>
-        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · INDEPENDENT T</span><h3>Compare two unrelated means</h3><p>Standardizes the observed difference between two independent sample means.</p><span class="formula-use"><b>Degrees of freedom:</b> n₁ + n₂ − 2 for the pooled procedure.</span></div><div class="formula-display"><code>t = (x̄₁−x̄₂)<br/>──────────────<br/>sₚ√(1/n₁+1/n₂)</code></div></div>
-        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · PAIRED T</span><h3>Analyze matched differences</h3><p>Tests the average of the pair-by-pair differences, rather than treating the two columns as unrelated groups.</p><span class="formula-use"><b>Use when:</b> Same subjects measured twice or deliberately matched pairs. Usually μd₀ = 0; df = n − 1 pairs.</span></div><div class="formula-display"><code>t = (d̄ − μd₀)<br/><span>────────────</span><br/>(sᵈ / √n)</code></div></div>
-        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · F DISTRIBUTION</span><h3>Ratio of variance estimates</h3><p>The F distribution is nonnegative and typically right-skewed; its shape depends on numerator and denominator degrees of freedom.</p><span class="formula-use"><b>Where it leads:</b> The F statistic is central to Chapter 9 ANOVA.</span></div><div class="formula-display"><code>F = variance estimate<br/>÷ variance estimate</code></div></div>
-        <p class="source-note">Course alignment: the Chapter 7–8 formulas and procedures are based on the professor-provided practice examples, Chapter 8 lecture slides, final review objectives, and final formula sheet. The pooled independent-samples t formula assumes equal population variances; do not apply it automatically when that assumption is not appropriate.</p>
-      </section>
-
       <section class="section-block lesson-section" id="chapter-eight">
         <div class="section-heading"><div><p class="eyebrow">CHAPTER 08 · TWO-SAMPLE TESTS</p><h2>Compare two groups.</h2></div><span class="lesson-tag">GUIDED LESSON</span></div>
         <div class="chapter-content-panel">
-          <h3>1. The theory: why compare two samples?</h3>
-          <p>Chapter 7 evaluates one population against a benchmark. Chapter 8 asks whether two population means differ. The parameter of interest is μ₁ − μ₂. Under the null hypothesis of no difference, H₀: μ₁ − μ₂ = 0.</p>
+          <div class="lesson-intro"><div class="lesson-icon">01</div><div><h3>The theory: what does a two-sample test tell us?</h3><p>THE BIG IDEA · COMPARE TWO POPULATION MEANS</p></div></div>
+          <p>Chapter 7 asks whether one population mean differs from a benchmark. Chapter 8 asks whether the difference between two population means is zero or whether the sample evidence supports a difference. The parameter is μ₁ − μ₂. The null hypothesis is H₀: μ₁ − μ₂ = 0.</p>
+          <div class="concept-callout"><span class="callout-icon">✦</span><div><strong>The central question</strong><p>Is the observed gap between the sample means large relative to the natural sampling variability we would expect if the population means were equal?</p></div></div>
           <h3>2. Independent or paired samples?</h3>
           <div class="comparison-grid"><div><b>Independent samples</b><p>Different, unrelated people or objects in each group. Example: compare customer spending at Store A and Store B.</p><p>Analyze the difference between the two group means.</p></div><div><b>Dependent / paired samples</b><p>The same subjects are measured twice, or observations are deliberately matched. Example: employee productivity before and after training.</p><p>Calculate one difference per pair, then test the mean of those differences.</p></div></div>
           <p><b>Key decision:</b> Two columns of numbers do not automatically mean independent samples. Ask whether each observation in group 1 is meaningfully linked to an observation in group 2.</p>
@@ -209,12 +205,20 @@
           <div class="decision-steps"><div><b>Step 1 · Are observations linked?</b><p>Yes → paired/dependent. No → independent samples.</p></div><div><b>Step 2 · What is known about variability?</b><p>Identify whether population standard deviations are supplied. The course formula sheet includes independent two-sample Z and pooled t formulas.</p></div><div><b>Step 3 · Check the pooled assumption.</b><p>Use pooled variance only when equal population variances are appropriate and this is the class method for the problem.</p></div></div>
           <div class="concept-callout"><span class="callout-icon">✦</span><div><strong>Common exam trap</strong><p>If the same employees are measured before and after training, the samples are paired. Treating them as independent discards the matching information and selects the wrong procedure.</p></div></div>
           <h3>8. Chapter 8 recognition check</h3>
-          <div class="inline-check" id="chapter8-check"><b>A manager measures the same 15 employees' sales before and after a training program.</b><p>Which design is this?</p><div class="answers"><button class="answer" data-c8="wrong">Two independent samples</button><button class="answer" data-c8="right">Paired / dependent samples</button><button class="answer" data-c8="wrong">One-sample Z test</button></div><p class="inline-feedback hidden" id="chapter8-feedback"></p></div>
+          <div class="inline-check" id="chapter8-check"><b>A manager measures the same 15 employees' sales before and after a training program.</b><p>Which design is this?</p><div class="answers"><button class="answer" type="button" data-c8="independent">A · Two independent samples</button><button class="answer" type="button" data-c8="paired">B · Paired / dependent samples</button><button class="answer" type="button" data-c8="one">C · One-sample Z test</button></div><p class="inline-feedback hidden" id="chapter8-feedback"></p></div>
         </div>
+      </section>
+      <section class="section-block formula-section" id="chapter-eight-formulas">
+        <div class="section-heading"><div><p class="eyebrow">CHAPTER 08 · FORMULA DESK</p><h2>Chapter 8 formulas</h2></div><span class="muted">Two populations · two-sample tests</span></div>
+        <div class="formula-group">        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · POOLED INDEPENDENT T</span><h3>Combine two sample variances</h3><p>A weighted estimate of the common population variance for two independent groups.</p><span class="formula-use"><b>Use when:</b> Independent samples, σ values unknown, and equal population variances are appropriate.</span></div><div class="formula-display"><code>sₚ² = [(n₁−1)s₁²<br/>+(n₂−1)s₂²]<br/>──────────────<br/>n₁+n₂−2</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · INDEPENDENT T</span><h3>Compare two unrelated means</h3><p>Standardizes the observed difference between two independent sample means.</p><span class="formula-use"><b>Degrees of freedom:</b> n₁ + n₂ − 2 for the pooled procedure.</span></div><div class="formula-display"><code>t = (x̄₁−x̄₂)<br/>──────────────<br/>sₚ√(1/n₁+1/n₂)</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · PAIRED T</span><h3>Analyze matched differences</h3><p>Tests the average of the pair-by-pair differences, rather than treating the two columns as unrelated groups.</p><span class="formula-use"><b>Use when:</b> Same subjects measured twice or deliberately matched pairs. Usually μd₀ = 0; df = n − 1 pairs.</span></div><div class="formula-display"><code>t = (d̄ − μd₀)<br/><span>────────────</span><br/>(sᵈ / √n)</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · F DISTRIBUTION</span><h3>Ratio of variance estimates</h3><p>The F distribution is nonnegative and typically right-skewed; its shape depends on numerator and denominator degrees of freedom.</p><span class="formula-use"><b>Where it leads:</b> The F statistic is central to Chapter 9 ANOVA.</span></div><div class="formula-display"><code>F = variance estimate<br/>÷ variance estimate</code></div></div>
+</div>
       </section>
       <footer>STUDY STUDIO <span>Built for learning, not memorizing.</span></footer>
     </main>
   </div>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261129-2" defer></script>
 </body>
 </html>
