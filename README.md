@@ -17,7 +17,9 @@ Then visit http://localhost:8000.
 ## Current features
 
 - Business Statistics course dashboard and chapter roadmap.
-- Chapter 7 lesson introducing one-sample hypothesis testing.
+- Dedicated Chapters 7–8 guide aligned to the Fall 2026 final review objectives and professor-provided materials.
+- Chapter 7: five-step hypothesis-testing procedure, tail selection, one-sample Z and t tests, Type I/II errors, and five professor-provided worked examples with calculations and decisions.
+- Chapter 8: independent versus paired samples, pooled independent-samples t procedure and its equal-variance assumption, paired-sample logic, and F-distribution overview.
 - Theory-first explanations: what a method does, why it exists, and when to use it.
 - Hypothesis types: two-tailed, right-tailed, and left-tailed.
 - Interactive Z-statistic experiment with sliders for sample mean, sample size, and known population standard deviation.
@@ -38,13 +40,11 @@ The uploaded Midterm Exam Formula Sheet covers the midterm's Chapters 1–6. It 
 
 ## Next development priorities
 
-1. Add Chapter 7 decision process: hypotheses, significance level, test statistic, p-value/critical-value approach, decision, and interpretation.
-2. Add t-test path for unknown population standard deviation, with conditions and degrees of freedom.
-3. Expand one-sample tests for proportions if covered in class.
-4. Add Chapter 8 independent-sample and paired-sample comparisons.
-5. Add use-case decision trees and more practice question banks.
-6. Add persistent progress storage and cumulative exam mode.
-7. Add later courses as independent modules.
+1. Add more Chapter 8 worked numerical examples if the course materials provide complete data and solutions.
+2. Build an interactive test-selection simulator that asks about parameter, number of groups, paired/independent design, and known population variability.
+3. Expand Chapters 9–10 as those units are covered, using the course slides and worked examples.
+4. Add persistent progress storage and cumulative exam mode.
+5. Add later courses as independent modules.
 
 ## Design principle
 
@@ -56,3 +56,15 @@ Every topic should teach:
 5. Worked example: calculation with reasoning.
 6. Practice: active problem solving with feedback.
 7. Interpretation: what the result means in context.
+
+
+## Sources used for the Chapters 7–8 guide
+
+- Fall 2026 BUSN 230 syllabus and final review objectives.
+- Chapter 8 two-sample hypothesis-testing lecture slides.
+- Final exam formula sheet.
+- Professor-provided Z-distribution practice solutions (Boeing employee efficiency, restaurant tips, and pineapple can fill).
+- Professor-provided t-distribution practice solutions (golf-cart assembly and furniture delivery delays).
+- Quiz #3 review questions.
+
+The two uploaded MP4 lecture videos were intentionally not used to add content. Their spoken explanations were not verified with a complete transcript, so no video-derived material has been attributed to the instructor or incorporated into the guide.
