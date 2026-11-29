@@ -17,7 +17,9 @@ assert.deepEqual(brokenLinks, [], "Every in-page navigation link must have a des
 for (const id of [
   "foundations",
   "chapter-seven",
-  "chapter-eight",\n  "chapter-nine",\n  "chapter-ten",
+  "chapter-eight",
+  "chapter-nine",
+  "chapter-ten",
   "chapter-seven-formulas",
   "chapter-eight-formulas",
   "practice",
@@ -51,7 +53,9 @@ for (const selector of [
 
 assert.ok(js.includes("function normalCdf"), "Z lab must calculate an approximate normal probability");
 assert.ok(js.includes("function updateTestSelector"), "Method selector must update its recommendation");
-assert.ok(js.includes("study-studio-busn230-xp-v3"), "Quiz progress must persist locally");\nassert.ok(js.includes("CHAPTER 09 · ANOVA") && js.includes("CHAPTER 10 · CORRELATION"), "Quiz must cover the later course topics");\nassert.ok(html.includes("QUESTION 01 OF 08") && html.includes("UP TO 80 XP"), "Quiz progress labels must match the eight-question challenge");
+assert.ok(js.includes("study-studio-busn230-xp-v3"), "Quiz progress must persist locally");
+assert.ok(js.includes("CHAPTER 09 · ANOVA") && js.includes("CHAPTER 10 · CORRELATION"), "Quiz must cover the later course topics");
+assert.ok(html.includes("QUESTION 01 OF 08") && html.includes("UP TO 80 XP"), "Quiz progress labels must match the eight-question challenge");
 assert.ok(css.includes(":focus-visible"), "Keyboard focus styling must be present");
 assert.ok(!html.includes("chapters-7-8.html"), "Retired duplicate chapter guide must not be linked");
 
