@@ -68,3 +68,12 @@ Every topic should teach:
 - Quiz #3 review questions.
 
 The two uploaded MP4 lecture videos were intentionally not used to add content. Their spoken explanations were not verified with a complete transcript, so no video-derived material has been attributed to the instructor or incorporated into the guide.
+
+
+## Current maintenance notes
+
+- The overview page is the primary learning interface and source of truth for Chapters 7–8. The former standalone guide page is retired to avoid duplicate content.
+- Chapters 1–6 are currently a clearly labeled high-level foundations overview, not a complete set of lessons.
+- Chapter 9–10 roadmap cards are informational until source-aligned lessons are developed; they do not link to empty anchors.
+- Interactive knowledge checks should share the same answer-card component and feedback behavior across the site.
+- Before submission, verify the site in desktop and mobile browsers, test every visible control, and confirm the deployed GitHub Pages URL.
