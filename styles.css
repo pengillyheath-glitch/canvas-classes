@@ -60,3 +60,20 @@
 .quiz-actions .primary-button{cursor:pointer}
 @media(max-width:900px){.formula-group{grid-template-columns:1fr}}
 @media(max-width:760px){.chapter-content-panel{padding:17px}.formula-group .formula-card{flex-direction:column}.formula-group .formula-display{width:100%}}
+
+/* Final usability and consistency pass */
+.progress-status{height:5px;background:#edf0ec;border-radius:9px;margin:15px 0 10px;padding:0;color:transparent;font-size:0}
+.chapter-card.upcoming{cursor:default}
+.inline-check{background:#fff;padding:18px 20px}
+.inline-check h4{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.4;color:var(--ink);margin:17px 0 8px}
+.inline-check .answers{grid-template-columns:1fr 1fr}
+.inline-check .answer{width:100%;min-height:48px;padding:11px 13px}
+.inline-check .answer>span{height:24px;width:24px;flex:0 0 24px}
+.inline-check .answer code{font-family:var(--sans);font-size:11px;line-height:1.4;white-space:normal}
+.inline-check .feedback{margin-top:10px}
+.mobile-nav{display:none}
+@media(max-width:760px){
+  .mobile-nav{display:flex;gap:7px;overflow-x:auto;padding:9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  .mobile-nav a{font-size:10px;color:var(--green);text-decoration:none;background:#edf3ee;padding:7px 9px;border-radius:5px}
+  .inline-check .answers{grid-template-columns:1fr}
+}
