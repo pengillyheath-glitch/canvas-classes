@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="An interactive study space for BUSN 230 Business Statistics." />
   <title>Study Studio · Business Statistics</title>
-  <link rel="stylesheet" href="styles.css?v=20261129-4" />
+  <link rel="stylesheet" href="styles.css?v=20261129-5" />
 </head>
 <body>
   <div class="app-shell">
@@ -262,12 +262,14 @@
               <button class="answer" type="button" data-c8="one"><span>C</span><code>One-sample Z test</code></button>
             </div>
             <div class="feedback inline-feedback hidden" id="chapter8-feedback" aria-live="polite"></div>
+            <div class="question-footer"><span id="chapter8-status">Choose an answer to see the reasoning.</span><button class="secondary-button" id="chapter8-reset" type="button">Try again ↻</button></div>
           </div>
         </div>
       </section>
       <section class="section-block formula-section" id="chapter-eight-formulas">
         <div class="section-heading"><div><p class="eyebrow">CHAPTER 08 · FORMULA DESK</p><h2>Chapter 8 formulas</h2></div><span class="muted">Two populations · two-sample tests</span></div>
-        <div class="formula-group">\n          <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · POOLED INDEPENDENT T</span><h3>Combine two sample variances</h3><p>A weighted estimate of the common population variance for two independent groups.</p><span class="formula-use"><b>Use when:</b> Independent samples, σ values unknown, and equal population variances are appropriate.</span></div><div class="formula-display"><code>sₚ² = [(n₁−1)s₁²<br/>+(n₂−1)s₂²]<br/>──────────────<br/>n₁+n₂−2</code></div></div>
+        <div class="formula-group">\n          <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · INDEPENDENT TWO-SAMPLE Z</span><h3>Compare two means when both σ values are known</h3><p>Standardizes the difference between two independent sample means using the standard error from the two known population standard deviations.</p><span class="formula-use"><b>Use when:</b> Two independent population means are compared and both population standard deviations are known, with the test conditions satisfied.</span></div><div class="formula-display"><code>z = (x̄₁−x̄₂)<br/>──────────────<br/>√(σ₁²/n₁ + σ₂²/n₂)</code></div></div>
+          <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · POOLED INDEPENDENT T</span><h3>Combine two sample variances</h3><p>A weighted estimate of the common population variance for two independent groups.</p><span class="formula-use"><b>Use when:</b> Independent samples, σ values unknown, and equal population variances are appropriate.</span></div><div class="formula-display"><code>sₚ² = [(n₁−1)s₁²<br/>+(n₂−1)s₂²]<br/>──────────────<br/>n₁+n₂−2</code></div></div>
         <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · INDEPENDENT T</span><h3>Compare two unrelated means</h3><p>Standardizes the observed difference between two independent sample means.</p><span class="formula-use"><b>Degrees of freedom:</b> n₁ + n₂ − 2 for the pooled procedure.</span></div><div class="formula-display"><code>t = (x̄₁−x̄₂)<br/>──────────────<br/>sₚ√(1/n₁+1/n₂)</code></div></div>
         <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · PAIRED T</span><h3>Analyze matched differences</h3><p>Tests the average of the pair-by-pair differences, rather than treating the two columns as unrelated groups.</p><span class="formula-use"><b>Use when:</b> Same subjects measured twice or deliberately matched pairs. Usually μd₀ = 0; df = n − 1 pairs.</span></div><div class="formula-display"><code>t = (d̄ − μd₀)<br/><span>────────────</span><br/>(sᵈ / √n)</code></div></div>
         <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · F DISTRIBUTION</span><h3>Ratio of variance estimates</h3><p>The F distribution is nonnegative and typically right-skewed; its shape depends on numerator and denominator degrees of freedom.</p><span class="formula-use"><b>Where it leads:</b> The F statistic is central to Chapter 9 ANOVA.</span></div><div class="formula-display"><code>F = variance estimate<br/>÷ variance estimate</code></div></div>
@@ -276,6 +278,6 @@
       <footer>STUDY STUDIO <span>Built for learning, not memorizing.</span></footer>
     </main>
   </div>
-  <script src="app.js?v=20261129-4" defer></script>
+  <script src="app.js?v=20261129-5" defer></script>
 </body>
 </html>
