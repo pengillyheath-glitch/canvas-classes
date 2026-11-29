@@ -116,14 +116,23 @@
   // Chapter 8 check: only the paired option is correct for repeated measures
   // on the same employees. Always reveal the correct answer in the feedback.
   const c8Buttons=[...document.querySelectorAll('[data-c8]')];
+  const c8Reset=$('chapter8-reset'),c8Status=$('chapter8-status');
+  function resetChapter8Check(){
+    c8Buttons.forEach(b=>{b.classList.remove('correct','incorrect');b.disabled=false;});
+    $('chapter8-feedback').classList.add('hidden');
+    if(c8Status)c8Status.textContent='Choose an answer to see the reasoning.';
+  }
   c8Buttons.forEach(button=>button.addEventListener('click',()=>{
+    if(button.disabled)return;
     const isCorrect=button.dataset.c8==='paired';
-    c8Buttons.forEach(b=>{b.classList.remove('correct','incorrect');if(b.dataset.c8==='paired')b.classList.add('correct');if(b===button&&!isCorrect)b.classList.add('incorrect');});
+    c8Buttons.forEach(b=>{b.classList.remove('correct','incorrect');if(b.dataset.c8==='paired')b.classList.add('correct');if(b===button&&!isCorrect)b.classList.add('incorrect');b.disabled=true;});
     const feedback=$('chapter8-feedback');feedback.classList.remove('hidden');
-    feedback.textContent=isCorrect
-      ?'Correct. These are paired / dependent samples because the same 15 employees are measured twice. Calculate each employee’s before–after difference, then test the mean difference.'
-      :'Not quite. The correct answer is paired / dependent samples. The same 15 employees appear in both measurements, so each before score is linked to that employee’s after score.';
+    feedback.innerHTML=isCorrect
+      ?'<strong>Correct — paired / dependent samples.</strong> The same 15 employees are measured twice. Calculate each employee’s before–after difference, then test the mean difference.'
+      :'<strong>Not quite — the correct answer is B, paired / dependent samples.</strong> The same 15 employees appear in both measurements, so each before score is linked to that employee’s after score.';
+    if(c8Status)c8Status.textContent=isCorrect?'Correct — you identified the matched design.':'Review why the observations are linked, then try again.';
   }));
+  if(c8Reset)c8Reset.addEventListener('click',resetChapter8Check);
 
   document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{
     document.querySelectorAll('.nav-link').forEach(item=>item.classList.remove('active'));link.classList.add('active');
