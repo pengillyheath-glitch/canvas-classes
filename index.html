@@ -153,10 +153,10 @@
 
       <section class="section-block practice-section">
         <div class="section-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h2>Quick knowledge challenge</h2></div><span class="points-pill">+10 XP</span></div>
-        <div class="question-card">
-          <div class="question-meta"><span>QUESTION 01 OF 03</span><span>CONCEPT · HYPOTHESES</span></div>
-          <h3>A company claims its products weigh an average of 5 pounds. You want to test whether the actual population average is different from 5 pounds.</h3>
-          <p class="question-hint">Which alternative hypothesis matches the question?</p>
+        <div class="question-card" id="knowledge-quiz">
+          <div class="question-meta"><span id="question-number">QUESTION 01 OF 03</span><span id="question-category">CONCEPT · HYPOTHESES</span></div>
+          <h3 id="question-prompt">A company claims its products weigh an average of 5 pounds. You want to test whether the actual population average is different from 5 pounds.</h3>
+          <p class="question-hint" id="question-hint">Which alternative hypothesis matches the question?</p>
           <div class="answers" id="answers">
             <button class="answer" data-answer="a"><span>A</span><code>H₁: μ = 5</code></button>
             <button class="answer" data-answer="b"><span>B</span><code>H₁: μ ≠ 5</code></button>
@@ -164,7 +164,7 @@
             <button class="answer" data-answer="d"><span>D</span><code>H₁: μ &lt; 5</code></button>
           </div>
           <div class="feedback hidden" id="answer-feedback" aria-live="polite"></div>
-          <div class="question-footer"><span id="question-status">Choose an answer to see your explanation.</span><button class="secondary-button" id="reset-question" type="button">Try again ↻</button></div>
+          <div class="question-footer"><span id="question-status">Choose an answer to see your explanation.</span><div class="quiz-actions"><button class="secondary-button" id="reset-question" type="button">Try again ↻</button><button class="primary-button hidden" id="next-question" type="button">Next question →</button></div></div>
         </div>
       </section>
 
