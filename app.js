@@ -84,7 +84,8 @@
   const answerButtons=[...document.querySelectorAll('#answers .answer')];
   const next=$('next-question'),reset=$('reset-question');
   let questionIndex=0,earned=new Set(),answered=false;
-  try{earned=new Set(JSON.parse(localStorage.getItem('study-studio-busn230-xp')||'[]'));}catch{earned=new Set();}\n  if($('xp-total'))$('xp-total').textContent=(earned.size*10)+' XP';
+  try{earned=new Set(JSON.parse(localStorage.getItem('study-studio-busn230-xp')||'[]'));}catch{earned=new Set();}
+  if($('xp-total'))$('xp-total').textContent=(earned.size*10)+' XP';
   function renderQuestion(){
     const q=questions[questionIndex];answered=false;
     $('question-number').textContent=`QUESTION 0${questionIndex+1} OF 03`;
