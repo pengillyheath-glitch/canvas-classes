@@ -19,12 +19,12 @@ Then visit http://localhost:8000.
 - Business Statistics course dashboard and chapter roadmap.
 - Integrated overview-first lessons for Chapters 7–8, aligned to the Fall 2026 final review objectives and professor-provided materials.
 - Chapter 7: five-step hypothesis-testing procedure, tail selection, one-sample Z and t tests, Type I/II errors, and five professor-provided worked examples with calculations and decisions.
-- Chapter 8: independent versus paired samples, independent two-sample Z test, pooled independent-samples t procedure and its equal-variance assumption, paired-sample logic, and F-distribution overview.
+- Chapter 8: independent versus paired samples, independent two-sample Z test, two-proportion Z test, pooled independent-samples t procedure and its equal-variance assumption, paired-sample logic, and F-distribution overview.\n- Chapters 9–10: clearly labeled previews of ANOVA, correlation, and regression using the syllabus topics and final formula sheet.
 - Theory-first explanations: what a method does, why it exists, and when to use it.
 - Hypothesis types: two-tailed, right-tailed, and left-tailed.
 - Interactive Z-test lab with controls for sample mean, sample size, known population standard deviation, alternative-tail direction, and significance level; calculates standard error, Z, approximate p-value, and the corresponding decision.
 - Dynamic standard error, Z statistic, and visual marker.
-- Six-question sequential challenge spanning Chapters 3–8, with immediate explanations, answer states, and XP that persists in the browser.\n- Interactive method selector for one-sample, independent two-sample, paired-sample, and proportion test scenarios, with assumption warnings.
+- Eight-question sequential challenge spanning Chapters 3–10, with immediate explanations, answer states, and XP that persists in the browser.\n- Interactive method selector for one-sample, independent two-sample, paired-sample, and proportion test scenarios, with assumption warnings.
 - Separate Chapter 7 and Chapter 8 formula desks with use cases and interpretation, including independent two-sample Z and two-proportion Z formulas shown on the final exam formula sheet.\n- Consistent answer-card interaction patterns and keyboard focus indicators.
 - Responsive layout for desktop and mobile.
 
@@ -73,7 +73,7 @@ The two uploaded MP4 lecture videos were intentionally not used to add content. 
 ## Current maintenance notes
 
 - The overview page is the primary learning interface and source of truth for Chapters 7–8. The former standalone guide page is retired to avoid duplicate content.
-- Chapters 1–6 include a syllabus-aligned topic map and formula-based refresher, but are not yet full guided lessons.
+- Chapters 1–6 include a syllabus-aligned topic map and formula-based refresher, but are not yet full guided lessons. Chapters 9–10 are previews, not full guided lessons.
 - Chapter 9–10 roadmap cards are informational until source-aligned lessons are developed; they do not link to empty anchors.
 - Interactive knowledge checks should share the same answer-card component and feedback behavior across the site.
 - Before submission, verify the site in desktop and mobile browsers, test every visible control, and confirm the deployed GitHub Pages URL.
