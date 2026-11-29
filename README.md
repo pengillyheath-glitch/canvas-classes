@@ -84,3 +84,15 @@ The two uploaded MP4 lecture videos were intentionally not used to add content. 
 - The Z lab calculates a standard normal tail probability using a numerical approximation. Treat displayed p-values as approximate and verify borderline results with the course tables or approved calculator.
 - The method selector provides a study recommendation, not an automatic statistical validity check. It flags cases where the pooled equal-variance method should not be assumed and directs paired-proportion questions back to course materials.
 - XP is stored locally in the browser. It is not synchronized across devices or accounts.
+
+
+## Automated quality checks
+
+GitHub Actions runs a lightweight validation workflow on pushes and pull requests to `main`. It checks JavaScript syntax and runs dependency-free smoke tests for duplicate HTML IDs, broken in-page links, required interactive controls, and key accessibility/usability hooks. These checks do not replace desktop/mobile browser testing.
+
+Run the same checks locally with:
+
+```bash
+node --check app.js
+node scripts/smoke-test.mjs
+```
