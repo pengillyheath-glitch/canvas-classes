@@ -87,7 +87,7 @@
   const answerButtons=[...document.querySelectorAll('#answers .answer')];
   const next=$('next-question'),reset=$('reset-question');
   let questionIndex=0,earned=new Set(),answered=false;
-  try{earned=new Set(JSON.parse(localStorage.getItem('study-studio-busn230-xp')||'[]'));}catch{earned=new Set();}
+  try{earned=new Set(JSON.parse(localStorage.getItem('study-studio-busn230-xp-v2')||'[]'));}catch{earned=new Set();}
   if($('xp-total'))$('xp-total').textContent=(earned.size*10)+' XP';
   function renderQuestion(){
     const q=questions[questionIndex];answered=false;
