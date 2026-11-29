@@ -25,7 +25,7 @@ Then visit http://localhost:8000.
 - Interactive Z-test lab with controls for sample mean, sample size, known population standard deviation, alternative-tail direction, and significance level; calculates standard error, Z, approximate p-value, and the corresponding decision.
 - Dynamic standard error, Z statistic, and visual marker.
 - Six-question sequential challenge spanning Chapters 3–8, with immediate explanations, answer states, and XP that persists in the browser.\n- Interactive method selector for one-sample, independent two-sample, paired-sample, and proportion test scenarios, with assumption warnings.
-- Separate Chapter 7 and Chapter 8 formula desks with use cases and interpretation, including the independent two-sample Z formula shown on the final exam formula sheet.\n- Consistent answer-card interaction patterns and keyboard focus indicators.
+- Separate Chapter 7 and Chapter 8 formula desks with use cases and interpretation, including independent two-sample Z and two-proportion Z formulas shown on the final exam formula sheet.\n- Consistent answer-card interaction patterns and keyboard focus indicators.
 - Responsive layout for desktop and mobile.
 
 ## Course alignment and limitations
