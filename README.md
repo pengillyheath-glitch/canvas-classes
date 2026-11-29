@@ -24,7 +24,7 @@ Then visit http://localhost:8000.
 - Hypothesis types: two-tailed, right-tailed, and left-tailed.
 - Interactive Z-test lab with controls for sample mean, sample size, known population standard deviation, alternative-tail direction, and significance level; calculates standard error, Z, approximate p-value, and the corresponding decision.
 - Dynamic standard error, Z statistic, and visual marker.
-- Three-question sequential knowledge challenge with immediate explanations, answer states, and XP that persists in the browser.\n- Interactive method selector for one-sample, independent two-sample, paired-sample, and proportion test scenarios, with assumption warnings.
+- Six-question sequential challenge spanning Chapters 3–8, with immediate explanations, answer states, and XP that persists in the browser.\n- Interactive method selector for one-sample, independent two-sample, paired-sample, and proportion test scenarios, with assumption warnings.
 - Separate Chapter 7 and Chapter 8 formula desks with use cases and interpretation, including the independent two-sample Z formula shown on the final exam formula sheet.\n- Consistent answer-card interaction patterns and keyboard focus indicators.
 - Responsive layout for desktop and mobile.
 
@@ -73,7 +73,7 @@ The two uploaded MP4 lecture videos were intentionally not used to add content. 
 ## Current maintenance notes
 
 - The overview page is the primary learning interface and source of truth for Chapters 7–8. The former standalone guide page is retired to avoid duplicate content.
-- Chapters 1–6 are currently a clearly labeled high-level foundations overview, not a complete set of lessons.
+- Chapters 1–6 include a syllabus-aligned topic map and formula-based refresher, but are not yet full guided lessons.
 - Chapter 9–10 roadmap cards are informational until source-aligned lessons are developed; they do not link to empty anchors.
 - Interactive knowledge checks should share the same answer-card component and feedback behavior across the site.
 - Before submission, verify the site in desktop and mobile browsers, test every visible control, and confirm the deployed GitHub Pages URL.
