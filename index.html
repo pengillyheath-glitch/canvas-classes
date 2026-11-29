@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="An interactive study space for BUSN 230 Business Statistics." />
   <title>Study Studio · Business Statistics</title>
-  <link rel="stylesheet" href="styles.css?v=20261129-3" />
+  <link rel="stylesheet" href="styles.css?v=20261129-4" />
 </head>
 <body>
   <div class="app-shell">
@@ -162,16 +162,24 @@
               <label class="range-control"><span><b>Sample mean (x̄)</b><output id="mean-output">33 min</output></span><input id="sample-mean" type="range" min="25" max="40" step="1" value="33"></label>
               <label class="range-control"><span><b>Sample size (n)</b><output id="size-output">36</output></span><input id="sample-size" type="range" min="4" max="100" step="1" value="36"></label>
               <label class="range-control"><span><b>Population standard deviation (σ)</b><output id="sd-output">6 min</output></span><input id="population-sd" type="range" min="2" max="12" step="0.5" value="6"></label>
-              <div class="formula-mini"><span>FORMULA</span><code>z = (x̄ − μ₀) / (σ / √n)</code><small>Use this one-sample Z statistic when σ is known and the test conditions are met.</small></div>
+              <div class="lab-options">
+                <label>Alternative hypothesis
+                  <select id="lab-tail"><option value="two">Two-tailed (different)</option><option value="right">Right-tailed (greater)</option><option value="left">Left-tailed (less)</option></select>
+                </label>
+                <label>Significance level (α)
+                  <select id="lab-alpha"><option value="0.10">0.10</option><option value="0.05" selected>0.05</option><option value="0.01">0.01</option></select>
+                </label>
+              </div>
+              <div class="formula-mini"><span>FORMULA</span><code>z = (x̄ − μ₀) / (σ / √n)</code><small>Use this one-sample Z statistic when σ is known and test conditions are met. The tail is selected from the research question, not the observed result.</small></div>
             </div>
-            <div class="lab-result"><span class="result-label">CALCULATED Z-STATISTIC</span><strong id="z-result">3.000</strong><div class="result-divider"></div><div class="result-detail"><span>Standard error</span><b id="se-result">1.000</b></div><div class="result-detail"><span>Difference from claim</span><b id="diff-result">3.0 min</b></div><div class="curve-wrap"><svg viewBox="0 0 320 130" role="img" aria-label="Normal distribution with sample Z statistic marker"><path d="M10 108 C55 108 75 103 100 77 C125 43 137 13 160 13 C183 13 195 43 220 77 C245 103 265 108 310 108" fill="none" stroke="#8d9ba9" stroke-width="2.5"/><path d="M10 108 C55 108 75 103 100 77 C125 43 137 13 160 13 C183 13 195 43 220 77 C245 103 265 108 310 108 L10 108Z" fill="#dce9e7" opacity=".7"/><line x1="160" y1="12" x2="160" y2="111" stroke="#a9b4bc" stroke-dasharray="3 4"/><line id="z-marker" x1="220" y1="36" x2="220" y2="109" stroke="#c07842" stroke-width="2.5"/><circle id="z-marker-dot" cx="220" cy="36" r="4" fill="#c07842"/><text x="160" y="125" text-anchor="middle" font-size="9" fill="#7f8b95">0</text><text x="11" y="125" font-size="9" fill="#7f8b95">−3</text><text x="309" y="125" text-anchor="end" font-size="9" fill="#7f8b95">+3</text></svg><small>Illustrative normal curve · marker is clipped to the displayed range</small></div></div>
+            <div class="lab-result"><span class="result-label">CALCULATED Z-STATISTIC</span><strong id="z-result">3.000</strong><div class="result-divider"></div><div class="result-detail"><span>Standard error</span><b id="se-result">1.000</b></div><div class="result-detail"><span>Difference from claim</span><b id="diff-result">3.0 min</b></div><div class="result-detail"><span>Approx. p-value</span><b id="p-result">0.0027</b></div><div class="result-detail"><span>Decision at selected α</span><b id="decision-result">Reject H₀</b></div><div class="curve-wrap"><svg viewBox="0 0 320 130" role="img" aria-label="Normal distribution with sample Z statistic marker"><path d="M10 108 C55 108 75 103 100 77 C125 43 137 13 160 13 C183 13 195 43 220 77 C245 103 265 108 310 108" fill="none" stroke="#8d9ba9" stroke-width="2.5"/><path d="M10 108 C55 108 75 103 100 77 C125 43 137 13 160 13 C183 13 195 43 220 77 C245 103 265 108 310 108 L10 108Z" fill="#dce9e7" opacity=".7"/><line x1="160" y1="12" x2="160" y2="111" stroke="#a9b4bc" stroke-dasharray="3 4"/><line id="z-marker" x1="220" y1="36" x2="220" y2="109" stroke="#c07842" stroke-width="2.5"/><circle id="z-marker-dot" cx="220" cy="36" r="4" fill="#c07842"/><text x="160" y="125" text-anchor="middle" font-size="9" fill="#7f8b95">0</text><text x="11" y="125" font-size="9" fill="#7f8b95">−3</text><text x="309" y="125" text-anchor="end" font-size="9" fill="#7f8b95">+3</text></svg><small>Illustrative normal curve · marker is clipped to the displayed range</small></div></div>
           </div>
           <div class="lab-insight"><span>↗</span><p id="lab-insight-text">Your sample mean is 3 minutes above the claim. The standard error is 1 minute, so the observed difference is 3 standard errors from the hypothesized mean.</p></div>
         </div>
       </section>
 
       <section class="section-block practice-section">
-        <div class="section-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h2>Quick knowledge challenge</h2></div><span class="points-pill">+10 XP</span></div>
+        <div class="section-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h2>Quick knowledge challenge</h2></div><span class="points-pill">UP TO 30 XP</span></div>
         <div class="question-card" id="knowledge-quiz">
           <div class="question-meta"><span id="question-number">QUESTION 01 OF 03</span><span id="question-category">CONCEPT · HYPOTHESES</span></div>
           <h3 id="question-prompt">A company claims its products weigh an average of 5 pounds. You want to test whether the actual population average is different from 5 pounds.</h3>
@@ -209,9 +217,43 @@
           <h3>7. Choose the correct two-sample design</h3>
           <div class="decision-steps"><div><b>Step 1 · Are observations linked?</b><p>Yes → paired/dependent. No → independent samples.</p></div><div><b>Step 2 · What is known about variability?</b><p>Identify whether population standard deviations are supplied. The course formula sheet includes independent two-sample Z and pooled t formulas.</p></div><div><b>Step 3 · Check the pooled assumption.</b><p>Use pooled variance only when equal population variances are appropriate and this is the class method for the problem.</p></div></div>
           <div class="concept-callout"><span class="callout-icon">✦</span><div><strong>Common exam trap</strong><p>If the same employees are measured before and after training, the samples are paired. Treating them as independent discards the matching information and selects the wrong procedure.</p></div></div>
-          <h3>8. Chapter 8 recognition check</h3>
+          <h3>6. Practice choosing the right test</h3>
+          <p>Use the design and information given in a problem to narrow down the method. This selector is a study aid; always check the exact assumptions and the method your instructor expects.</p>
+          <div class="test-selector" id="test-selector">
+            <label><span>What are you comparing?</span>
+              <select id="selector-parameter">
+                <option value="mean">A population mean / average</option>
+                <option value="proportion">A population proportion / percentage</option>
+              </select>
+            </label>
+            <label><span>How are the observations related?</span>
+              <select id="selector-design">
+                <option value="one">One sample compared with a benchmark</option>
+                <option value="independent">Two separate, unrelated groups</option>
+                <option value="paired">Same subjects twice or matched pairs</option>
+              </select>
+            </label>
+            <label id="selector-sigma-wrap"><span>For a mean, is population σ known?</span>
+              <select id="selector-sigma">
+                <option value="unknown">No — use sample standard deviation</option>
+                <option value="known">Yes — population standard deviation is given</option>
+              </select>
+            </label>
+            <label id="selector-variance-wrap"><span>For independent means, is equal variance appropriate?</span>
+              <select id="selector-variance">
+                <option value="yes">Yes — pooled method is appropriate</option>
+                <option value="no">No / not established</option>
+              </select>
+            </label>
+            <div class="selector-result" id="selector-result" aria-live="polite">
+              <span class="result-label">SUGGESTED METHOD</span>
+              <strong id="selector-method">One-sample t test</strong>
+              <p id="selector-explanation">One population mean is compared with a benchmark, and σ is unknown.</p>
+            </div>
+          </div>
+          <h3>7. Chapter 8 recognition check</h3>
           <div class="inline-check" id="chapter8-check">
-            <div class="question-meta"><span>CHAPTER 08 · DESIGN RECOGNITION</span><span>QUESTION 01 OF 01</span></div>
+            <div class="question-meta"><span>CHAPTER 08 · DESIGN RECOGNITION</span><span>CHECK YOUR REASONING</span></div>
             <h4>A manager measures the same 15 employees' sales before and after a training program.</h4>
             <p class="question-hint">Which design is this?</p>
             <div class="answers">
@@ -225,7 +267,7 @@
       </section>
       <section class="section-block formula-section" id="chapter-eight-formulas">
         <div class="section-heading"><div><p class="eyebrow">CHAPTER 08 · FORMULA DESK</p><h2>Chapter 8 formulas</h2></div><span class="muted">Two populations · two-sample tests</span></div>
-        <div class="formula-group">        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · POOLED INDEPENDENT T</span><h3>Combine two sample variances</h3><p>A weighted estimate of the common population variance for two independent groups.</p><span class="formula-use"><b>Use when:</b> Independent samples, σ values unknown, and equal population variances are appropriate.</span></div><div class="formula-display"><code>sₚ² = [(n₁−1)s₁²<br/>+(n₂−1)s₂²]<br/>──────────────<br/>n₁+n₂−2</code></div></div>
+        <div class="formula-group">\n          <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · POOLED INDEPENDENT T</span><h3>Combine two sample variances</h3><p>A weighted estimate of the common population variance for two independent groups.</p><span class="formula-use"><b>Use when:</b> Independent samples, σ values unknown, and equal population variances are appropriate.</span></div><div class="formula-display"><code>sₚ² = [(n₁−1)s₁²<br/>+(n₂−1)s₂²]<br/>──────────────<br/>n₁+n₂−2</code></div></div>
         <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · INDEPENDENT T</span><h3>Compare two unrelated means</h3><p>Standardizes the observed difference between two independent sample means.</p><span class="formula-use"><b>Degrees of freedom:</b> n₁ + n₂ − 2 for the pooled procedure.</span></div><div class="formula-display"><code>t = (x̄₁−x̄₂)<br/>──────────────<br/>sₚ√(1/n₁+1/n₂)</code></div></div>
         <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · PAIRED T</span><h3>Analyze matched differences</h3><p>Tests the average of the pair-by-pair differences, rather than treating the two columns as unrelated groups.</p><span class="formula-use"><b>Use when:</b> Same subjects measured twice or deliberately matched pairs. Usually μd₀ = 0; df = n − 1 pairs.</span></div><div class="formula-display"><code>t = (d̄ − μd₀)<br/><span>────────────</span><br/>(sᵈ / √n)</code></div></div>
         <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · F DISTRIBUTION</span><h3>Ratio of variance estimates</h3><p>The F distribution is nonnegative and typically right-skewed; its shape depends on numerator and denominator degrees of freedom.</p><span class="formula-use"><b>Where it leads:</b> The F statistic is central to Chapter 9 ANOVA.</span></div><div class="formula-display"><code>F = variance estimate<br/>÷ variance estimate</code></div></div>
@@ -234,6 +276,6 @@
       <footer>STUDY STUDIO <span>Built for learning, not memorizing.</span></footer>
     </main>
   </div>
-  <script src="app.js?v=20261129-3" defer></script>
+  <script src="app.js?v=20261129-4" defer></script>
 </body>
 </html>
