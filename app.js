@@ -3,19 +3,70 @@
   const mean=$('sample-mean'), size=$('sample-size'), sd=$('population-sd');
   const format=n=>Number(n).toFixed(3);
 
-  // Interactive one-sample Z lab.
+  // Interactive one-sample Z lab: statistic, p-value, and decision.
+  function normalCdf(z){
+    const x=Math.abs(z),t=1/(1+0.2316419*x);
+    const density=0.3989422804014327*Math.exp(-x*x/2);
+    const tail=density*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+    return z>=0?1-tail:tail;
+  }
   function updateLab(){
     if(!mean||!size||!sd)return;
     const xbar=Number(mean.value),n=Number(size.value),sigma=Number(sd.value),mu0=30;
     const se=sigma/Math.sqrt(n),z=(xbar-mu0)/se;
+    const tail=$('lab-tail')?.value||'two',alpha=Number($('lab-alpha')?.value||.05);
+    const lower=normalCdf(z),p=tail==='two'?Math.min(1,2*Math.min(lower,1-lower)):tail==='right'?1-lower:lower;
     $('mean-output').textContent=xbar+' min';$('size-output').textContent=n;$('sd-output').textContent=sigma+' min';
     $('z-result').textContent=format(z);$('se-result').textContent=format(se);$('diff-result').textContent=(xbar-mu0).toFixed(1)+' min';
+    $('p-result').textContent=p<0.0001?'< 0.0001':p.toFixed(4);
+    $('decision-result').textContent=p<alpha?'Reject H₀':'Fail to reject H₀';
     const px=160+Math.max(-3,Math.min(3,z))*43;
     $('z-marker').setAttribute('x1',px);$('z-marker').setAttribute('x2',px);$('z-marker-dot').setAttribute('cx',px);
     const direction=xbar===mu0?'exactly equal to':xbar>mu0?'above':'below';
-    $('lab-insight-text').textContent=xbar===mu0?'Your sample mean matches the hypothesized mean. The Z statistic is zero.':`Your sample mean is ${Math.abs(xbar-mu0).toFixed(1)} minutes ${direction} the claim. The standard error is ${format(se)} minutes, so the observed difference is ${Math.abs(z).toFixed(2)} standard errors from the hypothesized mean.`;
+    const evidence=p<alpha?'The p-value is smaller than α, so reject H₀.':'The p-value is not smaller than α, so fail to reject H₀.';
+    $('lab-insight-text').textContent=xbar===mu0
+      ?`Your sample mean matches the hypothesized mean, so z = 0. For the selected alternative, p = ${p.toFixed(4)}. ${evidence}`
+      :`Your sample mean is ${Math.abs(xbar-mu0).toFixed(1)} minutes ${direction} the claim. The standard error is ${format(se)} minutes, so the observed difference is ${Math.abs(z).toFixed(2)} standard errors from the hypothesized mean. With a ${tail==='two'?'two-tailed':tail==='right'?'right-tailed':'left-tailed'} test, p ≈ ${p.toFixed(4)}. ${evidence}`;
   }
-  [mean,size,sd].filter(Boolean).forEach(input=>input.addEventListener('input',updateLab));updateLab();
+  [mean,size,sd,$('lab-tail'),$('lab-alpha')].filter(Boolean).forEach(input=>input.addEventListener('input',updateLab));
+  [mean,size,sd,$('lab-tail'),$('lab-alpha')].filter(Boolean).forEach(input=>input.addEventListener('change',updateLab));
+  updateLab();
+
+  // Interactive test selector for the course's one- and two-sample methods.
+  const selectorIds=['selector-parameter','selector-design','selector-sigma','selector-variance'];
+  const selectorControls=selectorIds.map($).filter(Boolean);
+  function updateTestSelector(){
+    const parameter=$('selector-parameter')?.value||'mean';
+    const design=$('selector-design')?.value||'one';
+    const sigma=$('selector-sigma')?.value||'unknown';
+    const variance=$('selector-variance')?.value||'yes';
+    const sigmaWrap=$('selector-sigma-wrap'),varianceWrap=$('selector-variance-wrap');
+    if(sigmaWrap)sigmaWrap.classList.toggle('hidden',parameter!=='mean');
+    if(varianceWrap)varianceWrap.classList.toggle('hidden',parameter!=='mean'||design!=='independent'||sigma==='known');
+    let method,explanation;
+    if(parameter==='proportion'&&design==='one'){
+      method='One-proportion Z test';explanation='One sample proportion is compared with a benchmark. Use the one-proportion Z procedure listed on the course formula sheet.';
+    }else if(parameter==='proportion'&&design==='independent'){
+      method='Two-proportion Z test';explanation='Two unrelated groups are compared on a proportion. This is a two-proportion Z procedure, not a test of two means.';
+    }else if(parameter==='proportion'&&design==='paired'){
+      method='Check the course method';explanation='This selector does not infer a paired-proportion procedure. Use the exact method and conditions specified in your lecture notes.';
+    }else if(design==='one'&&sigma==='known'){
+      method='One-sample Z test';explanation='One population mean is compared with a benchmark and population σ is known, assuming the test conditions are satisfied.';
+    }else if(design==='one'){
+      method='One-sample t test';explanation='One population mean is compared with a benchmark and σ is unknown, so sample s estimates the standard error. Degrees of freedom: n − 1.';
+    }else if(design==='paired'){
+      method='Paired-samples t test';explanation='The same subjects are measured twice or observations are matched. Calculate one difference per pair and test the mean difference; df = number of pairs − 1.';
+    }else if(sigma==='known'){
+      method='Independent two-sample Z test';explanation='Two independent population means are compared with known population standard deviations. Check the assumptions and the course procedure.';
+    }else if(variance==='yes'){
+      method='Pooled independent-samples t test';explanation='Two independent means are compared with unknown σ values using the pooled-variance procedure. Use only when equal population variances are appropriate and this is the class method.';
+    }else{
+      method='Do not assume pooled t';explanation='The pooled procedure requires an equal-variance assumption. Your course formula sheet includes the pooled method; confirm the instructor-approved alternative before proceeding.';
+    }
+    $('selector-method').textContent=method;$('selector-explanation').textContent=explanation;
+  }
+  selectorControls.forEach(control=>control.addEventListener('change',updateTestSelector));
+  updateTestSelector();
 
   const theoryButton=$('show-more-theory');
   if(theoryButton)theoryButton.addEventListener('click',()=>{
@@ -32,7 +83,7 @@
   ];
   const answerButtons=[...document.querySelectorAll('#answers .answer')];
   const next=$('next-question'),reset=$('reset-question');
-  let questionIndex=0,earned=new Set(),answered=false;
+  let questionIndex=0,earned=new Set(),answered=false;\n  try{earned=new Set(JSON.parse(localStorage.getItem('study-studio-busn230-xp')||'[]'));}catch{earned=new Set();}\n  if($('xp-total'))$('xp-total').textContent=(earned.size*10)+' XP';
   function renderQuestion(){
     const q=questions[questionIndex];answered=false;
     $('question-number').textContent=`QUESTION 0${questionIndex+1} OF 03`;
@@ -50,7 +101,7 @@
       const feedback=$('answer-feedback');feedback.classList.remove('hidden','wrong');
       feedback.innerHTML=(isCorrect?'<strong>Correct.</strong>':'<strong>Not quite. The highlighted choice is correct.</strong>')+q.explain;
       if(!isCorrect)feedback.classList.add('wrong');
-      if(isCorrect&&!earned.has(questionIndex)){earned.add(questionIndex);$('xp-total').textContent=(earned.size*10)+' XP';}
+      if(isCorrect&&!earned.has(questionIndex)){earned.add(questionIndex);try{localStorage.setItem('study-studio-busn230-xp',JSON.stringify([...earned]));}catch{}$('xp-total').textContent=(earned.size*10)+' XP';}
       $('question-status').textContent=isCorrect?'Correct — 10 XP earned.':'Review the explanation, then continue.';
       next.classList.remove('hidden');reset.classList.add('hidden');
     }));
