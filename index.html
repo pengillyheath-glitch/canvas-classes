@@ -22,7 +22,7 @@
       </button>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link active" href="#overview"><span>⌂</span> Overview</a>
-        <a class="nav-link" href="chapters-7-8.html"><span>▤</span> Chapters 7–8 guide</a>
+        <a class="nav-link" href="#chapter-seven"><span>▤</span> Chapters 7–8</a>
         <a class="nav-link" href="#practice"><span>✳</span> Practice</a>
         <a class="nav-link" href="#formula-library"><span>ƒ</span> Formula library</a>
       </nav>
@@ -78,6 +78,20 @@
         </div>
       </section>
 
+      
+      <section class="section-block" id="foundations">
+        <div class="section-heading"><div><p class="eyebrow">CHAPTERS 01–06 · FOUNDATIONS</p><h2>Review the statistical building blocks</h2></div><span class="muted">PREVIOUS MATERIAL</span></div>
+        <div class="foundation-panel">
+          <p>These chapters provide the tools used throughout hypothesis testing: describing data, understanding probability and distributions, working with samples, and interpreting estimates. The current course materials available for this study space focus most heavily on Chapters 7–8, so this is a roadmap destination rather than a replacement for your earlier chapter notes.</p>
+          <div class="foundation-grid">
+            <div><b>Describe data</b><span>Organize, summarize, and interpret data using tables, graphs, and numerical measures.</span></div>
+            <div><b>Probability & distributions</b><span>Understand chance, random variables, and the distributions that model outcomes.</span></div>
+            <div><b>Sampling & estimation</b><span>Use sample information to learn about a population and quantify uncertainty.</span></div>
+          </div>
+          <p class="source-note">Chapter 1–6 topic labels can be made more specific when the corresponding lecture notes or chapter materials are added.</p>
+        </div>
+      </section>
+
       <section class="section-block lesson-section" id="chapter-seven">
         <div class="section-heading">
           <div><p class="eyebrow">CHAPTER 07 · ONE-SAMPLE TESTS</p><h2>Start with the big idea</h2></div><span class="lesson-tag">GUIDED LESSON</span>
@@ -108,6 +122,18 @@
         </div>
       </section>
 
+      <section class="section-block" id="chapter-seven-worked">
+        <div class="chapter-content-panel">
+          <h3>Chapter 7 · The five-step hypothesis-testing procedure</h3>
+          <ol><li>State H₀ and H₁. H₀ contains equality; H₁ expresses the direction or difference being investigated.</li><li>Select α, the significance level and planned probability of a Type I error.</li><li>Select the test statistic. For a mean, use Z when population σ is known; use one-sample t when σ is unknown and sample s is used, subject to assumptions.</li><li>Determine the critical value and rejection region, or use the p-value approach.</li><li>Reject or fail to reject H₀, then interpret the conclusion in context.</li></ol>
+          <h3>Choose the tail from the research question</h3>
+          <div class="table-scroll"><table><tr><th>Wording</th><th>Alternative</th><th>Tail</th></tr><tr><td>Different / changed</td><td>H₁: μ ≠ μ₀</td><td>Two-tailed</td></tr><tr><td>Greater / increased</td><td>H₁: μ &gt; μ₀</td><td>Right-tailed</td></tr><tr><td>Less / lower / faster (lower time)</td><td>H₁: μ &lt; μ₀</td><td>Left-tailed</td></tr></table></div>
+          <p>Choose the direction from the research question before looking at the sample result. Do not choose a tail just because the sample mean happens to be high or low.</p>
+          <h3>Type I and Type II errors</h3>
+          <div class="comparison-grid"><div><b>Type I error (α)</b><p>Rejecting a null hypothesis that is actually true — a false alarm.</p></div><div><b>Type II error (β)</b><p>Failing to reject a null hypothesis that is actually false — missing a real effect.</p></div></div>
+          <p>“Fail to reject” does not prove H₀ is true. Holding other factors constant, making α smaller generally makes rejection harder and can increase β.</p>
+        </div>
+      </section>
       <section class="section-block lab-section" id="practice">
         <div class="section-heading"><div><p class="eyebrow">INTERACTIVE LAB · CHAPTER 07</p><h2>Experiment with a Z-test</h2></div><span class="lab-tag">TRY IT YOURSELF</span></div>
         <div class="lab-card">
@@ -144,12 +170,48 @@
 
       <section class="section-block" id="formula-library">
         <div class="section-heading"><div><p class="eyebrow">YOUR REFERENCE DESK</p><h2>Formula library</h2></div><span class="muted">Theory · Use case · Meaning</span></div>
-        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · ONE-SAMPLE Z-TEST</span><h3>Standardized distance from the claim</h3><p>Measures how many standard errors separate the sample mean from the hypothesized population mean.</p><span class="formula-use"><b>Use when:</b> Testing a population mean with known population standard deviation, when test assumptions are satisfied.</span></div><div class="formula-display"><code>z = (x̄ − μ₀)<br/><span>────────────</span><br/>(σ / √n)</code></div></div>
-        <div class="formula-card"><div><span class="formula-type">FOUNDATION · STANDARD ERROR</span><h3>Standard error of the mean</h3><p>Describes the standard deviation of the sampling distribution of the sample mean.</p><span class="formula-use"><b>Why it matters:</b> It measures sample-to-sample variability and forms the denominator of the Z statistic.</span></div><div class="formula-display"><code>SE = σ / √n</code></div></div>
-        <p class="source-note">Course alignment: BUSN 230 Fall 2026 syllabus. Chapter 7 is listed as one-sample hypothesis tests; Chapter 8 as two-sample tests. The uploaded midterm formula sheet covers Chapters 1–6, so Chapter 7 formulas and procedures here are supplemental until class materials confirm the professor's exact approach.</p>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · ONE-SAMPLE Z-TEST</span><h3>Standardized distance from the claim</h3><p>How many standard errors separate the sample mean from the hypothesized population mean.</p><span class="formula-use"><b>Use when:</b> Testing one population mean and population σ is known.</span></div><div class="formula-display"><code>z = (x̄ − μ₀)<br/><span>────────────</span><br/>(σ / √n)</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · ONE-SAMPLE T-TEST</span><h3>Mean test when σ is unknown</h3><p>Uses the sample standard deviation to estimate the standard error.</p><span class="formula-use"><b>Use when:</b> One population mean, population σ unknown, and sample s is used. Degrees of freedom: n − 1.</span></div><div class="formula-display"><code>t = (x̄ − μ₀)<br/><span>────────────</span><br/>(s / √n)<br/><br/>df = n − 1</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 7 · STANDARD ERROR</span><h3>Standard error of the mean</h3><p>Describes the standard deviation of the sampling distribution of x̄.</p><span class="formula-use"><b>Why it matters:</b> It measures sample-to-sample variability in the sample mean.</span></div><div class="formula-display"><code>SE = σ / √n<br/><br/>or<br/><br/>SE = s / √n</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · POOLED INDEPENDENT T</span><h3>Combine two sample variances</h3><p>A weighted estimate of the common population variance for two independent groups.</p><span class="formula-use"><b>Use when:</b> Independent samples, σ values unknown, and equal population variances are appropriate.</span></div><div class="formula-display"><code>sₚ² = [(n₁−1)s₁²<br/>+(n₂−1)s₂²]<br/>──────────────<br/>n₁+n₂−2</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · INDEPENDENT T</span><h3>Compare two unrelated means</h3><p>Standardizes the observed difference between two independent sample means.</p><span class="formula-use"><b>Degrees of freedom:</b> n₁ + n₂ − 2 for the pooled procedure.</span></div><div class="formula-display"><code>t = (x̄₁−x̄₂)<br/>──────────────<br/>sₚ√(1/n₁+1/n₂)</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · PAIRED T</span><h3>Analyze matched differences</h3><p>Tests the average of the pair-by-pair differences, rather than treating the two columns as unrelated groups.</p><span class="formula-use"><b>Use when:</b> Same subjects measured twice or deliberately matched pairs. Usually μd₀ = 0; df = n − 1 pairs.</span></div><div class="formula-display"><code>t = (d̄ − μd₀)<br/><span>────────────</span><br/>(sᵈ / √n)</code></div></div>
+        <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · F DISTRIBUTION</span><h3>Ratio of variance estimates</h3><p>The F distribution is nonnegative and typically right-skewed; its shape depends on numerator and denominator degrees of freedom.</p><span class="formula-use"><b>Where it leads:</b> The F statistic is central to Chapter 9 ANOVA.</span></div><div class="formula-display"><code>F = variance estimate<br/>÷ variance estimate</code></div></div>
+        <p class="source-note">Course alignment: the Chapter 7–8 formulas and procedures are based on the professor-provided practice examples, Chapter 8 lecture slides, final review objectives, and final formula sheet. The pooled independent-samples t formula assumes equal population variances; do not apply it automatically when that assumption is not appropriate.</p>
       </section>
 
-      <section class="section-block next-section" id="chapter-eight"><div><p class="eyebrow">CHAPTER 08 · TWO-SAMPLE TESTS</p><h2>Compare two groups.</h2><p>Next: learn when samples are independent or paired, why the difference between means matters, and how to select the appropriate two-sample procedure.</p></div><span class="next-icon">⇄</span></section>
+      <section class="section-block lesson-section" id="chapter-eight">
+        <div class="section-heading"><div><p class="eyebrow">CHAPTER 08 · TWO-SAMPLE TESTS</p><h2>Compare two groups.</h2></div><span class="lesson-tag">GUIDED LESSON</span></div>
+        <div class="chapter-content-panel">
+          <h3>1. The theory: why compare two samples?</h3>
+          <p>Chapter 7 evaluates one population against a benchmark. Chapter 8 asks whether two population means differ. The parameter of interest is μ₁ − μ₂. Under the null hypothesis of no difference, H₀: μ₁ − μ₂ = 0.</p>
+          <h3>2. Independent or paired samples?</h3>
+          <div class="comparison-grid"><div><b>Independent samples</b><p>Different, unrelated people or objects in each group. Example: compare customer spending at Store A and Store B.</p><p>Analyze the difference between the two group means.</p></div><div><b>Dependent / paired samples</b><p>The same subjects are measured twice, or observations are deliberately matched. Example: employee productivity before and after training.</p><p>Calculate one difference per pair, then test the mean of those differences.</p></div></div>
+          <p><b>Key decision:</b> Two columns of numbers do not automatically mean independent samples. Ask whether each observation in group 1 is meaningfully linked to an observation in group 2.</p>
+          <h3>3. Independent-samples t test</h3>
+          <p>Use the pooled-variance version shown in the course formula sheet when comparing two unrelated groups, population standard deviations are unknown, and the equal-variance assumption is appropriate.</p>
+          <div class="formula-inline"><code>sₚ² = [(n₁−1)s₁² + (n₂−1)s₂²] / (n₁+n₂−2)</code><code>t = (x̄₁−x̄₂) / [sₚ√(1/n₁ + 1/n₂)]</code><code>df = n₁+n₂−2</code></div>
+          <p>The pooled variance combines the two sample variances, weighted by their degrees of freedom. The numerator is the observed gap between sample means; the denominator is the estimated standard error of that gap.</p>
+          <h3>4. Paired-samples t test</h3>
+          <p>For matched pairs, first calculate each pair's difference, d = first measurement − second measurement. Then test whether the population mean difference is zero.</p>
+          <div class="formula-inline"><code>t = (d̄ − μd₀) / (sᵈ/√n)</code><code>Usually μd₀ = 0; df = n − 1 pairs</code></div>
+          <p>Pairing controls for some person-to-person or item-to-item variability because each subject serves as their own comparison. The sample size is the number of pairs, not the total number of measurements.</p>
+          <h3>5. What is the F distribution?</h3>
+          <p>The F distribution is continuous, nonnegative, and typically right-skewed. Its shape depends on numerator and denominator degrees of freedom. It is used for ratios of variance estimates. In Chapter 9, the F statistic is central to ANOVA, comparing between-group variability with within-group variability.</p>
+          <h3>6. Professor-provided Chapter 7 worked examples</h3>
+          <p>These examples are included here as the Chapter 7 worked-example set so the complete guide remains on this overview page.</p>
+          <div class="worked-example"><b>Boeing employee efficiency · two-tailed Z</b><p>Given μ₀ = 200, σ = 16, n = 100, x̄ = 203.5, α = .01:</p><code>SE = 16/√100 = 1.6</code><code>z = (203.5 − 200)/1.6 = 2.1875</code><p>The two-tailed critical values are approximately ±2.576. Since 2.1875 is between them, fail to reject H₀ at α = .01. There is not sufficient evidence at this level that the mean changed.</p></div>
+          <div class="worked-example"><b>Restaurant tips · right-tailed Z</b><p>Given μ₀ = $20, x̄ = $24.85, σ = $3.24, n = 35, α = .01:</p><code>z = (24.85 − 20)/(3.24/√35) ≈ 8.86</code><p>The professor's solution gives p ≈ 0.0001. Since p is less than .01, reject H₀. The average daily tips exceed $20.</p></div>
+          <div class="worked-example"><b>Pineapple can fill · right-tailed Z</b><p>Given μ₀ = 16 oz, x̄ = 16.05 oz, σ = .03 oz, n = 50, α = .05:</p><code>z = (16.05 − 16)/(.03/√50) ≈ 11.78</code><p>The statistic is far into the right-tail rejection region, so reject H₀ at .05.</p></div>
+          <div class="worked-example"><b>Golf-cart assembly · left-tailed t</b><p>Given μ₀ = 42.3 minutes, x̄ = 40.6, s = 2.7, n = 24, α = .10, df = 23:</p><code>t = (40.6 − 42.3)/(2.7/√24) ≈ −3.09</code><p>The critical value is −1.319. Since −3.09 is less than −1.319, reject H₀. There is evidence that the new method is faster (lower mean time).</p></div>
+          <div class="worked-example"><b>Furniture delivery delays · right-tailed t</b><p>Given μ₀ = 42 days, x̄ = 51, s = 8, n = 12, α = .05, df = 11:</p><code>t = (51 − 42)/(8/√12) ≈ 3.897</code><p>The critical value is 1.796. Since 3.897 is greater than 1.796, reject H₀. There is evidence customers wait more than 42 days on average.</p></div>
+          <h3>7. Choose the correct two-sample design</h3>
+          <div class="decision-steps"><div><b>Step 1 · Are observations linked?</b><p>Yes → paired/dependent. No → independent samples.</p></div><div><b>Step 2 · What is known about variability?</b><p>Identify whether population standard deviations are supplied. The course formula sheet includes independent two-sample Z and pooled t formulas.</p></div><div><b>Step 3 · Check the pooled assumption.</b><p>Use pooled variance only when equal population variances are appropriate and this is the class method for the problem.</p></div></div>
+          <div class="concept-callout"><span class="callout-icon">✦</span><div><strong>Common exam trap</strong><p>If the same employees are measured before and after training, the samples are paired. Treating them as independent discards the matching information and selects the wrong procedure.</p></div></div>
+          <h3>8. Chapter 8 recognition check</h3>
+          <div class="inline-check" id="chapter8-check"><b>A manager measures the same 15 employees' sales before and after a training program.</b><p>Which design is this?</p><div class="answers"><button class="answer" data-c8="wrong">Two independent samples</button><button class="answer" data-c8="right">Paired / dependent samples</button><button class="answer" data-c8="wrong">One-sample Z test</button></div><p class="inline-feedback hidden" id="chapter8-feedback"></p></div>
+        </div>
+      </section>
       <footer>STUDY STUDIO <span>Built for learning, not memorizing.</span></footer>
     </main>
   </div>
