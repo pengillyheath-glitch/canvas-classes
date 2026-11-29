@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="An interactive study space for BUSN 230 Business Statistics." />
   <title>Study Studio · Business Statistics</title>
-  <link rel="stylesheet" href="styles.css?v=20261129-8" />
+  <link rel="stylesheet" href="styles.css?v=20261129-9" />
 </head>
 <body>
   <div class="app-shell">
@@ -42,7 +42,7 @@
 
     <main class="main-content" id="overview">
       <nav class="mobile-nav" aria-label="Quick navigation">
-        <a href="#foundations">Ch. 1–6</a><a href="#chapter-seven">Ch. 7</a><a href="#chapter-eight">Ch. 8</a><a href="#practice">Practice</a><a href="#chapter-seven-formulas">Formulas</a>
+        <a href="#foundations">Ch. 1–6</a><a href="#chapter-seven">Ch. 7</a><a href="#chapter-eight">Ch. 8</a><a href="#chapter-nine">Ch. 9</a><a href="#chapter-ten">Ch. 10</a><a href="#practice">Practice</a><a href="#chapter-seven-formulas">Formulas</a>
       </nav>
       <header class="topbar">
         <div class="breadcrumb">My classes <span>/</span> Business Statistics</div>
@@ -78,7 +78,8 @@
           <a class="chapter-card completed" href="#foundations"><span class="chapter-number">01–06</span><span class="chapter-status">FOUNDATIONS</span><strong>Statistics essentials</strong><p>Data, probability, sampling, and estimation.</p><span class="chapter-footer">Review previous material <b>↗</b></span></a>
           <a class="chapter-card selected" href="#chapter-seven"><span class="chapter-number">07</span><span class="chapter-status">CURRENT · START HERE</span><strong>One-sample tests</strong><p>Use sample evidence to evaluate a claim about one population.</p><span class="chapter-footer">Explore chapter <b>→</b></span></a>
           <a class="chapter-card" href="#chapter-eight"><span class="chapter-number">08</span><span class="chapter-status">CURRENT</span><strong>Two-sample tests</strong><p>Compare two populations or conditions using sample evidence.</p><span class="chapter-footer">Explore chapter <b>→</b></span></a>
-          <div class="chapter-card upcoming" aria-label="Chapters 9 and 10 are upcoming"><span class="chapter-number">09–10</span><span class="chapter-status">UP NEXT</span><strong>Groups & relationships</strong><p>ANOVA, correlation, and regression analysis.</p><span class="chapter-footer">Coming up <b>·</b></span></div>
+          <a class="chapter-card upcoming" href="#chapter-nine"><span class="chapter-number">09</span><span class="chapter-status">PREVIEW</span><strong>Analysis of variance</strong><p>Compare three or more treatment means using ANOVA.</p><span class="chapter-footer">Explore preview <b>→</b></span></a>
+          <a class="chapter-card upcoming" href="#chapter-ten"><span class="chapter-number">10</span><span class="chapter-status">PREVIEW</span><strong>Correlation & regression</strong><p>Describe relationships and model linear trends.</p><span class="chapter-footer">Explore preview <b>→</b></span></a>
         </div>
       </section>
 
@@ -182,9 +183,9 @@
       </section>
 
       <section class="section-block practice-section">
-        <div class="section-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h2>Quick knowledge challenge</h2></div><span class="points-pill">UP TO 60 XP</span></div>
+        <div class="section-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h2>Quick knowledge challenge</h2></div><span class="points-pill">UP TO 80 XP</span></div>
         <div class="question-card" id="knowledge-quiz">
-          <div class="question-meta"><span id="question-number">QUESTION 01 OF 06</span><span id="question-category">CONCEPT · HYPOTHESES</span></div>
+          <div class="question-meta"><span id="question-number">QUESTION 01 OF 08</span><span id="question-category">CONCEPT · HYPOTHESES</span></div>
           <h3 id="question-prompt">A company claims its products weigh an average of 5 pounds. You want to test whether the actual population average is different from 5 pounds.</h3>
           <p class="question-hint" id="question-hint">Which alternative hypothesis matches the question?</p>
           <div class="answers" id="answers">
@@ -279,9 +280,39 @@
         <div class="formula-card"><div><span class="formula-type">CHAPTER 8 · F DISTRIBUTION</span><h3>Ratio of variance estimates</h3><p>The F distribution is nonnegative and typically right-skewed; its shape depends on numerator and denominator degrees of freedom.</p><span class="formula-use"><b>Where it leads:</b> The F statistic is central to Chapter 9 ANOVA.</span></div><div class="formula-display"><code>F = variance estimate<br/>÷ variance estimate</code></div></div>
 </div>
       </section>
+      <section class="section-block lesson-section" id="chapter-nine">
+        <div class="section-heading"><div><p class="eyebrow">CHAPTER 09 · ANALYSIS OF VARIANCE</p><h2>Compare three or more means.</h2></div><span class="lesson-tag">COURSE PREVIEW</span></div>
+        <div class="chapter-content-panel">
+          <div class="lesson-intro"><div class="lesson-icon">09</div><div><h3>The theory: why use ANOVA?</h3><p>COMPARE MULTIPLE TREATMENT MEANS</p></div></div>
+          <p>Chapter 9 extends the comparison problem beyond two groups. Instead of running many separate pairwise tests, analysis of variance (ANOVA) evaluates whether there is evidence that three or more treatment or population means are not all equal.</p>
+          <div class="concept-callout"><span class="callout-icon">✦</span><div><strong>The central question</strong><p>Is the variation between group means large relative to the variation within the groups?</p></div></div>
+          <h3>How to think about the F statistic</h3>
+          <p>The F statistic compares mean-square treatment variation with mean-square error variation. A larger ratio indicates that differences between the group means are large relative to the within-group noise.</p>
+          <div class="formula-inline"><code>F = MST / MSE</code><code>MST = mean square for treatments</code><code>MSE = mean square for error</code></div>
+          <h3>ANOVA sums of squares</h3>
+          <div class="comparison-grid"><div><b>Treatment variation</b><p>SST measures variation associated with differences between each treatment mean and the grand mean.</p></div><div><b>Error variation</b><p>SSE measures variation of observations around their own treatment means.</p></div></div>
+          <p>The formula sheet also identifies total variation as SSTotal. In the ANOVA decomposition, total variation is separated into treatment and error components.</p>
+          <p class="source-note">Preview based on the syllabus topic for Chapter 9 and the ANOVA formulas listed on the final exam formula sheet. Full calculation steps and instructor-specific decision procedures should be added when the Chapter 9 lecture materials are available.</p>
+        </div>
+      </section>
+
+      <section class="section-block lesson-section" id="chapter-ten">
+        <div class="section-heading"><div><p class="eyebrow">CHAPTER 10 · CORRELATION & REGRESSION</p><h2>Understand relationships between variables.</h2></div><span class="lesson-tag">COURSE PREVIEW</span></div>
+        <div class="chapter-content-panel">
+          <div class="lesson-intro"><div class="lesson-icon">10</div><div><h3>The theory: association and prediction</h3><p>DESCRIBE A LINEAR RELATIONSHIP</p></div></div>
+          <p>Correlation describes the direction and strength of a linear relationship between two quantitative variables. Regression goes a step further by fitting an equation that describes how a response variable changes with a predictor variable.</p>
+          <div class="comparison-grid"><div><b>Correlation</b><p>Summarizes the direction and strength of linear association using r. Correlation alone does not establish causation.</p></div><div><b>Regression</b><p>Uses a fitted line to describe or predict the response variable from the predictor variable.</p></div></div>
+          <h3>Regression line</h3>
+          <div class="formula-inline"><code>ŷ = b₀ + b₁x</code><code>b₁ = r √[Σ(y−ȳ)² / Σ(x−x̄)²]</code><code>b₀ = ȳ − b₁x̄</code></div>
+          <h3>Correlation coefficient</h3>
+          <div class="formula-inline"><code>r = Σ[(x−x̄)(y−ȳ)] / √{Σ(x−x̄)² · Σ(y−ȳ)²}</code></div>
+          <p>Interpret r in context: its sign indicates direction, while its magnitude indicates the strength of the linear association. The regression slope b₁ describes the predicted change in y for a one-unit increase in x.</p>
+          <p class="source-note">Preview based on the syllabus topic for Chapter 10 and the regression/correlation formulas listed on the final exam formula sheet. Add the instructor's worked examples and interpretation conventions when those materials are available.</p>
+        </div>
+      </section>
       <footer>STUDY STUDIO <span>Built for learning, not memorizing.</span></footer>
     </main>
   </div>
-  <script src="app.js?v=20261129-9" defer></script>
+  <script src="app.js?v=20261129-10" defer></script>
 </body>
 </html>
