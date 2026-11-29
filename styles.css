@@ -38,3 +38,25 @@
 .answer:disabled{cursor:default;opacity:.88}
 .question-footer{gap:12px}
 @media(max-width:760px){.foundation-grid,.comparison-grid{grid-template-columns:1fr}.quiz-actions{flex-wrap:wrap}.chapter-content-panel,.foundation-panel{padding:17px}}
+
+/* Chapter lesson sections now share the overview's established card system. */
+.chapter-content-panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:23px 25px;color:#68766e;font-size:11px;line-height:1.8;box-shadow:0 1px 0 rgba(32,43,50,.02)}
+.chapter-content-panel h3{font-family:var(--serif);font-size:19px;line-height:1.35;font-weight:500;color:var(--ink);margin:27px 0 9px}
+.chapter-content-panel h3:first-child{margin-top:0}
+.chapter-content-panel ol{padding-left:20px;margin:10px 0 18px}
+.chapter-content-panel li{padding-left:4px;margin:7px 0;line-height:1.7}
+.foundation-panel.lesson-main{padding:23px 25px}
+.foundation-panel .foundation-grid>div{background:#f7f9f6}
+.formula-section{scroll-margin-top:35px}
+.formula-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formula-group .formula-card{margin:0;min-width:0}
+.formula-group .formula-card h3{font-size:15px}
+.formula-group .formula-display{min-width:120px}
+.formula-section .source-note{grid-column:1/-1}
+#chapter-eight .chapter-content-panel{max-width:100%}
+.inline-check .answer{width:100%}
+.inline-check .answer.correct{border-color:#75a187;background:#f0f7f1}
+.inline-check .answer.incorrect{border-color:#c88c76;background:#fbf3f0}
+.quiz-actions .primary-button{cursor:pointer}
+@media(max-width:900px){.formula-group{grid-template-columns:1fr}}
+@media(max-width:760px){.chapter-content-panel{padding:17px}.formula-group .formula-card{flex-direction:column}.formula-group .formula-display{width:100%}}
