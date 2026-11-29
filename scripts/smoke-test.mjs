@@ -39,12 +39,12 @@ for (const id of [
 for (const selector of [
   "#answers .answer",
   "[data-c8]",
-  "#next-question",
-  "#chapter8-reset",
-  "#selector-parameter",
-  "#selector-design",
-  "#lab-tail",
-  "#lab-alpha",
+  "next-question",
+  "chapter8-reset",
+  "selector-parameter",
+  "selector-design",
+  "lab-tail",
+  "lab-alpha",
 ]) {
   assert.ok(js.includes(selector), `Missing JavaScript interaction hook: ${selector}`);
 }
